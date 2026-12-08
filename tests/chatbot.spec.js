@@ -12,7 +12,7 @@ test('chat stays fixed and retains its conversation across page navigation', asy
  const chat=page.getByRole('dialog',{name:'Herriton FAQ assistant'});
  await chat.getByRole('button',{name:'How much does a valuation cost?'}).click();
  await expect(chat.getByRole('log')).toContainText('Fees depend on the property');
- await chat.getByRole('link',{name:'Request a free quote',exact:true}).click();
+ await chat.getByRole('link',{name:'Request a fee proposal',exact:true}).click();
  await expect(page).toHaveURL(/\/free-quote\/?$/);
  await expect(chat).toBeVisible();
  await expect(chat.getByRole('log')).toContainText('Fees depend on the property');

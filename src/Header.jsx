@@ -25,7 +25,7 @@ export default function Header({ page, go, order }) {
     <a href={pathFor('home')} className="brand" onClick={e => {if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)navigate('home')}}><img className="brand-logo" src="/brand/logo-white.png" alt="Herriton Property Valuations"/></a>
     <nav id="primary-navigation" aria-label="Main navigation" className={mobile ? 'primary-nav open' : 'primary-nav'}>
       {link('home', 'Home')}
-      {group('services', 'Property valuations', [['market', 'Market Assessment'], ['specialties', 'Our Specialties']])}
+      {group('services', 'Property valuations', [['market', 'Market Assessment'], ['specialties', 'Our Specialties'], ['quote', 'Request a fee proposal']])}
       {group('company', 'About us', [['about', 'About Us'], ['clients', 'Our Clients'], ['partners', 'Referral Partner'], ['approach', 'Our approach']])}
       {link('insights', 'Insight')}
       {link('locations', 'Our Locations')}

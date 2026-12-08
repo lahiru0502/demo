@@ -9,7 +9,7 @@ test.beforeEach(async({page})=>{
 test('all company pages support navigation and direct reloads', async ({ page }) => {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  for(const [route,label,title] of [['clients','Our Clients','Different journeys.'],['specialties','Our Specialties','The right expertise.'],['insights','Insight','A fresh perspective'],['locations','Our Locations','Local understanding.'],['contact','Contact Us','Good conversations.'],['partners','Referral Partner','Better connections.'],['about','About Us','Property is personal.']]){
+  for(const [route,label,title] of [['clients','Our Clients','Different journeys.'],['specialties','Our Specialties','The right expertise.'],['insights','Insight','A fresh perspective'],['locations','Our Locations','Local valuers.'],['contact','Contact Us','Good conversations.'],['partners','Referral Partner','Better connections.'],['about','About Us','Property is personal.']]){
     if(await page.getByRole('button',{name:'Toggle navigation'}).isVisible()) await page.getByRole('button',{name:'Toggle navigation'}).click();
     if(['Our Clients','Referral Partner','About Us'].includes(label)) await page.getByRole('button',{name:'About us',exact:true}).click();
     if(label==='Our Specialties') await page.getByRole('button',{name:'Property valuations',exact:true}).click();
@@ -36,8 +36,9 @@ test('location search, insight reading and sample forms work', async ({ page }) 
   await expect(page.getByRole('heading',{name:'Read it as a whole'})).toBeVisible();
   await page.getByRole('button',{name:'Back to all insights'}).click();
   await expect(page.locator('.journal-card')).toHaveCount(3);
-  for(const route of ['contact','partners']){
+  for(const route of ['contact','partners','locations']){
     await page.goto(`/#${route}`, { waitUntil: 'domcontentloaded' });
+    if(route==='locations')await page.getByRole('button',{name:'Inner West',exact:true}).click();
     await page.getByLabel('First name').fill('Alex');
     await page.getByLabel('Last name').fill('Silva');
     await page.getByLabel('Email',{exact:false}).fill('alex@example.com');
